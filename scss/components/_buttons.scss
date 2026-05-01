@@ -1,0 +1,64 @@
+@use 'sass:color';
+@use 'sass:map';
+@use '../variables' as v;
+@use '../mixins' as m;
+
+.btn {
+    //estilo base, lo principal
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+    vertical-align: middle;
+    user-select: none;
+    text-decoration: none;
+
+    &:focus {
+        outline: 0;
+    }
+
+    //estos son los diferentes tamaños que van a tener los botones
+    &-lg { 
+        padding: 0.5rem 1rem; 
+        font-size: 1.25rem; 
+        border-radius: 0.3rem; 
+    }
+    &-sm { 
+        padding: 0.25rem 0.5rem; 
+        font-size: 0.875rem; 
+        border-radius: 0.2rem; 
+    }
+
+    //esta parte es para tamaños responsivos
+    @each $breakpoint, $size in v.$breakpoints {
+        @include m.media-breakpoint-up($breakpoint) {
+            $infix: -#{$breakpoint};
+            
+            &#{$infix}-lg { padding: 0.5rem 1rem; font-size: 1.25rem; }
+            &#{$infix}-sm { padding: 0.25rem 0.5rem; font-size: 0.875rem; }
+            &#{$infix}-block { display: block; width: 100%; }
+        }
+    }
+
+    //variantes de color para cada button
+    @each $name, $color in v.$theme-colors {
+        @include m.make-button-variant($name, $color);
+    }
+
+    // Utilidad para ancho completo estático
+    &-block {
+        display: block;
+        width: 100%;
+        
+        // Espaciado entre botones de bloque apilados
+        + .btn-block {
+            margin-top: 0.5rem;
+        }
+    }
+}

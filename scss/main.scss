@@ -1,0 +1,28 @@
+// 1. CONFIGURACIÓN (El Cerebro)
+
+@use 'variables' as v;
+@use 'mixins' as m;
+// 2) BASE (reset + tipografía global)
+@use 'base/reset';
+@use 'base/typography';
+
+//LAYOUT (estructura: contenedores, filas, columnas, navbar)
+@use 'layout/grid';
+@use 'layout/navbar';
+@use 'layout/footer';
+
+//COMPONENTES (objetos UI reutilizables)
+@use 'components/alerts';
+@use 'components/badges';
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/forms';
+@use 'components/tables';
+
+//UTILIDADES (helpers de un solo propósito)
+@use 'utilities/colors';
+@use 'utilities/typography' as utypography;
+@use 'utilities/spacing';
+@use 'utilities/display';
+@use 'utilities/flex';
+@use 'utilities/borders';

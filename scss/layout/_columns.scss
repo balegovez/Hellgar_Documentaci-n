@@ -1,0 +1,86 @@
+@use 'sass:math';
+@use '../variables' as v;
+@use '../mixins' as m;
+
+//padding básico para todas las columnas
+.col, [class*="col-"] {
+    padding-inline: calc(v.$grid-gutter / 2);
+}
+
+
+//columnas bases, estas no tienen breakpoints
+.col {
+    flex: 1 0 0%;
+}
+
+.col-auto {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+@for $i from 1 through v.$grid-columns {
+    .col-#{$i} {
+        flex: 0 0 auto;
+        width: math.percentage(math.div($i, v.$grid-columns));
+    }
+}
+
+//variaciones responsivas, estos son los lups de breakpoints
+@each $bp, $value in v.$breakpoints {
+    
+    @include m.media-breakpoint-up($bp) {
+        
+        .col-#{$bp} {
+            flex: 1 0 0%;
+        }
+    
+        .col-#{$bp}-auto {
+            flex: 0 0 auto;
+            width: auto;
+        }
+        
+        @for $i from 1 through v.$grid-columns {
+            .col-#{$bp}-#{$i} {
+                flex: 0 0 auto;
+                width: math.percentage(math.div($i, v.$grid-columns));
+            }
+        }
+
+        @for $i from 0 through v.$grid-columns {
+            .offset-#{$bp}-#{$i} {
+                // Sintaxis ultra-moderna para evitar el warning de 'if'
+                $offset-val: math.percentage(math.div($i, v.$grid-columns));
+                margin-left: if($i == 0, 0, else $offset-val);
+            }
+        }
+
+        // --- LÓGICA DE ORDER (NUMÉRICO, FIRST, LAST) ---
+        .order-#{$bp}-first { order: -1; }
+        .order-#{$bp}-last { order: v.$grid-columns + 1; }
+
+        @for $i from 0 through v.$grid-columns {
+            .order-#{$bp}-#{$i} {
+                order: $i;
+            }
+        }
+    }
+}
+
+//son las utilidades base y offsets finales. esto es sin advertencias
+@for $i from 0 through v.$grid-columns {
+    .offset-#{$i} {
+        // Aquí estaba el dolor de cabeza. Separamos el cálculo para que SASS no llore.
+        $val: math.percentage(math.div($i, v.$grid-columns));
+        margin-left: if($i == 0, 0, $val);
+    }
+}
+
+@for $i from 0 through v.$grid-columns {
+    .order-#{$i} {
+        order: $i;
+    }
+}
+
+.order-first { order: -1; }
+.order-last { order: v.$grid-columns + 1; }
+

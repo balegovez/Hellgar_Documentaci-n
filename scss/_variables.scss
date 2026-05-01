@@ -1,0 +1,69 @@
+//Aquí están las variables globales para el framewor HellgarUI
+//Inpirado en: Houndoom (Siniestro/Fuego)
+
+//Paleta de colores oficial
+$primary: #E53935;
+$secondary: #212121;
+$accent: #FF9800;
+$light: #F5F5F5;
+$dark: #121212;
+
+//Colores semánticos
+$success: #43A047;
+$danger: #D32F2F;
+$warning: #FBC02D;
+$info: #1E88E5;
+
+//Mapa de colores para generación automática de componentes (Buttons, Alerts, etc)
+$theme-colors: (
+  "primary":    $primary,
+  "secondary":  $secondary,
+  "success":    $success,
+  "danger":     $danger,
+  "warning":    $warning,
+  "info":       $info,
+  "light":      $light,
+  "dark":       $dark
+);
+
+//Tipografías bases
+$font-family-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$font-size-base: 16px;
+
+//Espaciado base
+$spacer: 1rem;
+
+//Mapa de espaciadores para utilidades m-* y p-*
+$spacers: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3
+);
+
+//Breakpoint pero primero orientado a móviles
+$breakpoints: (
+  'xsm': 480px, //tamaño para celular pequeño
+  'sm': 576px, //tamaño para celular grande
+  'md': 768px, //tamaño mediano para tablets
+  'lg': 992px, //tamaño para computadora escritorio normal
+  'xl': 1200px, //tamaño pantallas grandes (Gracias)
+  'xxl': 1400px //tamaño para pantallas extra grandes
+);
+
+//     Variables para el diseeño del grid         //
+
+//Sistema de grid basado en 12 columnas con un gutter de 1.5rem
+$grid-columns: 12;
+$grid-gutter: 1.5rem;
+
+//     Breakpoints de los puntos de quiebre de los contenedores     //
+$container-max-widths: (
+  'sm':  540px,
+  'md':  720px,
+  'lg':  960px,
+  'xl':  1140px,
+  'xxl': 1320px
+) !default;
